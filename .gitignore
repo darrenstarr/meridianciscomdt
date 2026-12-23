@@ -1,0 +1,6 @@
+# Local build artifacts / caches
+bin/
+*.exe
+*.test
+*.out
+.git/
