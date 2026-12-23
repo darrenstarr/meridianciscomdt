@@ -11,16 +11,24 @@ libraries for export.
 
 ## Status (2026-12-23)
 
-- Unit tests pass; the gateway was verified end-to-end against a local mTLS
-  gNMI test server and the real lab OpenTelemetry collector over mTLS OTLP
-  (hundreds of points, 0 errors/dropped; TLS 1.3 and TLS 1.2 ECDHE-AES-GCM
-  accepted, missing client cert rejected, TLS 1.1 unavailable).
-- A live IOS-XE target is blocked by the available images: the lab c8000v
-  17.10.01a, CSR1000v 17.03.02/17.3.5 and IOL images have no `gnxi`/`gnmib`
-  gNMI implementation, and no Catalyst 9000v image is available. Supply a
-  gNMI-capable IOS-XE image (c8000v 17.14+ or cat9kv/C9300) and follow the
-  lab runbook `srv6course/docs/mdt-gateway.md` (`provision_mdt_gnmi.py` +
-  the `mdtgateway` Helm chart) to switch the target to live IOS-XE.
+- **Live against IOS-XR**: the gateway is deployed in the lab k3s cluster
+  (`telemetry` namespace, `mdt-gateway` Helm release) and streams gNMI dial-in
+  from the dedicated XRd target `OSL-CORE1-XR1` (`172.20.32.61:57400`) over
+  mTLS (cert-only, CN `gnmi-client` mapped to a local XR user; TLS 1.2/1.3
+  ECDHE+AEAD) to the real OpenTelemetry collector over mTLS OTLP. Live stats:
+  66 notifications / 498 points / 6 OTLP batches after 3 minutes, 0 errors /
+  0 dropped; collector debug exporter logs 83 metrics / 83 data points per
+  30 s batch. See `srv6course/docs/evidence/mdt-gateway-xr-verification.out`
+  and `srv6course/docs/mdt-gateway.md`.
+- **IOS-XE gNMI target still blocked**: the available c8000v 17.10.01a,
+  CSR1000v 17.03.02/17.3.5 and IOL images have no `gnxi`/`gnmib` gNMI
+  implementation and no Catalyst 9000v image is available. Supply a
+  gNMI-capable IOS-XE image (c8000v 17.14+ or cat9kv/C9300) to add IOS-XE as
+  a second target (`provision_mdt_gnmi.py` + a target block in
+  `config.yaml`).
+- Unit tests pass; the gateway was also verified against a local mTLS gNMI
+  test server (hundreds of points, 0 errors/dropped; TLS 1.3 and TLS 1.2
+  ECDHE-AES-GCM accepted, missing client cert rejected, TLS 1.1 unavailable).
 
 ## Design
 
@@ -64,20 +72,22 @@ structure:
 
 ```yaml
 targets:
-  - name: OSL-CORE1-XE1
-    address: 172.20.32.60:57400
-    server_name: OSL-CORE1-XE1
+  - name: OSL-CORE1-XR1
+    address: 172.20.32.61:57400
+    server_name: OSL-CORE1-XR1
     ca_file: /etc/meridianciscomdt/pki/ca.crt
     cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
     key_file: /etc/meridianciscomdt/pki/gnmi-client.key
     resource_attributes:
       device.site: OSL-CORE1
+      device.platform: XRd
 subscriptions:
   - name: mdt
     mode: stream
     sample_interval: 30s
     paths:
       - /openconfig-interfaces:interfaces/interface/state
+      - /openconfig-system:system/state
 otlp:
   endpoint: otel-collector.telemetry.svc.cluster.local:4317
   server_name: otel-collector.telemetry.svc.cluster.local

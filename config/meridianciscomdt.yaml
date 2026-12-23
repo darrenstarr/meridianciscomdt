@@ -1,37 +1,34 @@
-# meridianciscomdt example configuration.
+# meridianciscomdt configuration.
 # All TLS material is mounted from out-of-band Kubernetes Secrets; no
 # credentials or private keys belong in this file or in Git.
 health_listen: 127.0.0.1:8080
 flush_interval: 2s
 
 targets:
-  - name: OSL-CORE1-XE1
-    address: 172.20.32.60:57400
-    server_name: OSL-CORE1-XE1
+  - name: OSL-CORE1-XR1
+    address: 172.20.32.61:57400
+    server_name: OSL-CORE1-XR1
     ca_file: /etc/meridianciscomdt/pki/ca.crt
     cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
     key_file: /etc/meridianciscomdt/pki/gnmi-client.key
-    # Optional additional AAA credentials, also mounted from a Secret.
-    # username_file: /etc/meridianciscomdt/secrets/gnmi-username
-    # password_file: /etc/meridianciscomdt/secrets/gnmi-password
     resource_attributes:
       device.site: OSL-CORE1
-      device.platform: c8000v
-      device.os: IOS-XE 17.10.01a
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
 
 subscriptions:
-  # A single gNMI STREAM subscription is used because IOS-XE 17.10 can drop
-  # multiple concurrent subscription streams (fixed in 17.12.2+). Each path
-  # can override mode/sample_interval.
+  # One gNMI STREAM subscription with OpenConfig state subtrees on the
+  # dedicated IOS-XR target. Expand the path list for additional YANG models.
   - name: mdt
     mode: stream
     subscription_mode: sample
     sample_interval: 30s
     paths:
       - /openconfig-interfaces:interfaces/interface/state
-      - /openconfig-interfaces:interfaces/interface/statistics
       - /openconfig-system:system/state
-      - /Cisco-IOS-XE-interfaces-oper:interfaces/interface
+      - /openconfig-platform:components/component/state
+      - /openconfig-network-instance:network-instances/network-instance/state
+      - /openconfig-lldp:lldp/interfaces/interface/state
 
 otlp:
   endpoint: otel-collector.telemetry.svc.cluster.local:4317
