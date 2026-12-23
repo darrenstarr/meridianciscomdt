@@ -1,10 +1,370 @@
-# meridianciscomdt configuration.
+# meridianciscomdt configuration (generated for all IOS-XR lab targets).
 # All TLS material is mounted from out-of-band Kubernetes Secrets; no
 # credentials or private keys belong in this file or in Git.
 health_listen: 127.0.0.1:8080
 flush_interval: 2s
 
 targets:
+  - name: OSL-CORE1-P1
+    address: 172.20.32.11:57400
+    server_name: OSL-CORE1-P1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-CORE1-P2
+    address: 172.20.32.12:57400
+    server_name: OSL-CORE1-P2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-CORE2-P1
+    address: 172.20.32.13:57400
+    server_name: OSL-CORE2-P1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-CORE2
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-CORE2-P2
+    address: 172.20.32.14:57400
+    server_name: OSL-CORE2-P2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-CORE2
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: KRS-CORE1-P1
+    address: 172.20.32.15:57400
+    server_name: KRS-CORE1-P1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: KRS-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: KRS-CORE1-P2
+    address: 172.20.32.16:57400
+    server_name: KRS-CORE1-P2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: KRS-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: SVG-CORE1-P1
+    address: 172.20.32.17:57400
+    server_name: SVG-CORE1-P1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: SVG-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: SVG-CORE1-P2
+    address: 172.20.32.18:57400
+    server_name: SVG-CORE1-P2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: SVG-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: BGO-CORE1-P1
+    address: 172.20.32.19:57400
+    server_name: BGO-CORE1-P1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: BGO-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: BGO-CORE1-P2
+    address: 172.20.32.20:57400
+    server_name: BGO-CORE1-P2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: BGO-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: TRD-CORE1-P1
+    address: 172.20.32.21:57400
+    server_name: TRD-CORE1-P1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: TRD-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: TRD-CORE1-P2
+    address: 172.20.32.22:57400
+    server_name: TRD-CORE1-P2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: TRD-CORE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-PE1-1
+    address: 172.20.32.31:57400
+    server_name: OSL-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-PE1-2
+    address: 172.20.32.32:57400
+    server_name: OSL-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-PE2-1
+    address: 172.20.32.33:57400
+    server_name: OSL-PE2-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-PE2
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-PE2-2
+    address: 172.20.32.34:57400
+    server_name: OSL-PE2-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-PE2
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-PE3-1
+    address: 172.20.32.35:57400
+    server_name: OSL-PE3-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-PE3
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: OSL-PE3-2
+    address: 172.20.32.36:57400
+    server_name: OSL-PE3-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: OSL-PE3
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: HAM-PE1-1
+    address: 172.20.32.37:57400
+    server_name: HAM-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: HAM-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: HAM-PE1-2
+    address: 172.20.32.38:57400
+    server_name: HAM-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: HAM-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: RJU-PE1-1
+    address: 172.20.32.39:57400
+    server_name: RJU-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: RJU-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: RJU-PE1-2
+    address: 172.20.32.40:57400
+    server_name: RJU-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: RJU-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: BGO-PE1-1
+    address: 172.20.32.41:57400
+    server_name: BGO-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: BGO-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: BGO-PE1-2
+    address: 172.20.32.42:57400
+    server_name: BGO-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: BGO-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: AES-PE1-1
+    address: 172.20.32.43:57400
+    server_name: AES-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: AES-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: AES-PE1-2
+    address: 172.20.32.44:57400
+    server_name: AES-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: AES-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: NAM-PE1-1
+    address: 172.20.32.45:57400
+    server_name: NAM-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: NAM-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: NAM-PE1-2
+    address: 172.20.32.46:57400
+    server_name: NAM-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: NAM-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: MQN-PE1-1
+    address: 172.20.32.47:57400
+    server_name: MQN-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: MQN-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: MQN-PE1-2
+    address: 172.20.32.48:57400
+    server_name: MQN-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: MQN-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: GLO-PE1-1
+    address: 172.20.32.49:57400
+    server_name: GLO-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: GLO-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: GLO-PE1-2
+    address: 172.20.32.50:57400
+    server_name: GLO-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: GLO-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: BOO-PE1-1
+    address: 172.20.32.51:57400
+    server_name: BOO-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: BOO-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: BOO-PE1-2
+    address: 172.20.32.52:57400
+    server_name: BOO-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: BOO-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: TOS-PE1-1
+    address: 172.20.32.53:57400
+    server_name: TOS-PE1-1
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: TOS-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
+  - name: TOS-PE1-2
+    address: 172.20.32.54:57400
+    server_name: TOS-PE1-2
+    ca_file: /etc/meridianciscomdt/pki/ca.crt
+    cert_file: /etc/meridianciscomdt/pki/gnmi-client.crt
+    key_file: /etc/meridianciscomdt/pki/gnmi-client.key
+    resource_attributes:
+      device.site: TOS-PE1
+      device.platform: XRd
+      device.os: IOS-XR 27.1.1.20I
   - name: OSL-CORE1-XR1
     address: 172.20.32.61:57400
     server_name: OSL-CORE1-XR1
@@ -17,8 +377,8 @@ targets:
       device.os: IOS-XR 27.1.1.20I
 
 subscriptions:
-  # One gNMI STREAM subscription with OpenConfig state subtrees on the
-  # dedicated IOS-XR target. Expand the path list for additional YANG models.
+  # One gNMI STREAM subscription with OpenConfig state subtrees on every
+  # IOS-XR target. Expand the path list for additional YANG models.
   - name: mdt
     mode: stream
     subscription_mode: sample
@@ -37,4 +397,4 @@ otlp:
   cert_file: /etc/meridianciscomdt/pki/otel-client.crt
   key_file: /etc/meridianciscomdt/pki/otel-client.key
   timeout: 10s
-  batch_size: 5000
+  batch_size: 10000

@@ -11,15 +11,18 @@ libraries for export.
 
 ## Status (2026-12-23)
 
-- **Live against IOS-XR**: the gateway is deployed in the lab k3s cluster
-  (`telemetry` namespace, `mdt-gateway` Helm release) and streams gNMI dial-in
-  from the dedicated XRd target `OSL-CORE1-XR1` (`172.20.32.61:57400`) over
-  mTLS (cert-only, CN `gnmi-client` mapped to a local XR user; TLS 1.2/1.3
-  ECDHE+AEAD) to the real OpenTelemetry collector over mTLS OTLP. Live stats:
-  66 notifications / 498 points / 6 OTLP batches after 3 minutes, 0 errors /
-  0 dropped; collector debug exporter logs 83 metrics / 83 data points per
-  30 s batch. See `srv6course/docs/evidence/mdt-gateway-xr-verification.out`
-  and `srv6course/docs/mdt-gateway.md`.
+- **Live against all 37 IOS-XR lab routers**: the gateway is deployed in the
+  lab k3s cluster (`telemetry` namespace, `mdt-gateway` Helm release revision
+  2) and streams gNMI dial-in from the 36 P/PE XRd routers plus the dedicated
+  `OSL-CORE1-XR1` over mTLS (per-router cert, cert-only CN `gnmi-client`
+  mapped to a local XR user per device; TLS 1.2/1.3 ECDHE+AEAD) to the real
+  OpenTelemetry collector over mTLS OTLP. Live: 37/37 subscriptions in sync
+  (gNMI 0.10.0, 1179 models), stats at ~60s: 2144 notifications / 18004 points
+  / 37 syncs / 3 OTLP batches, 0 errors / 0 dropped; collector debug exporter
+  logs 37 resource metrics / 9002 metrics / 9002 data points per 30 s batch;
+  pod ~21-41m CPU / ~28 MiB RAM. See
+  `srv6course/docs/evidence/mdt-gateway-all-xrd-verification.out` and
+  `srv6course/docs/mdt-gateway.md`.
 - **IOS-XE gNMI target still blocked**: the available c8000v 17.10.01a,
   CSR1000v 17.03.02/17.3.5 and IOL images have no `gnxi`/`gnmib` gNMI
   implementation and no Catalyst 9000v image is available. Supply a
@@ -33,10 +36,10 @@ libraries for export.
 ## Design
 
 ```
- Cisco IOS-XE (c8000v 17.10.01a)          meridianciscomdt (in k3s)         otel-collector (k3s)
-  gNMI secure server :57400  <--mTLS--   per-target STREAM subscription  --mTLS OTLP/gRPC-->  telemetry ns
-  lab-CA server cert, client-cert auth,   translate every gNMI leaf to        otel-collector:4317
-  inbound ACL (mgmt gateway only)          OTLP metric (gauge/sum/string)      (client cert verified)
+ 37 IOS-XR XRd routers                     meridianciscomdt (in k3s)         otel-collector (k3s)
+  gRPC server GNMI :57400  <--mTLS--     per-target STREAM subscription  --mTLS OTLP/gRPC-->  telemetry ns
+  lab-CA server cert, cert-only auth,     translate every gNMI leaf to        otel-collector:4317
+  inbound ACL (gNMI from 172.20.32.1)     OTLP metric (gauge/sum/string)      (client cert verified)
 ```
 
 - **Transport**: TLS only. Both the gNMI client and the OTLP client verify the
