@@ -9,6 +9,19 @@ Go library (`github.com/openconfig/gnmic/pkg/api`) for target creation,
 TLS/mTLS dialing and subscription handling, and on the OTLP protobuf/gRPC
 libraries for export.
 
+## Status (2026-12-23)
+
+- Unit tests pass; the gateway was verified end-to-end against a local mTLS
+  gNMI test server and the real lab OpenTelemetry collector over mTLS OTLP
+  (hundreds of points, 0 errors/dropped; TLS 1.3 and TLS 1.2 ECDHE-AES-GCM
+  accepted, missing client cert rejected, TLS 1.1 unavailable).
+- A live IOS-XE target is blocked by the available images: the lab c8000v
+  17.10.01a, CSR1000v 17.03.02/17.3.5 and IOL images have no `gnxi`/`gnmib`
+  gNMI implementation, and no Catalyst 9000v image is available. Supply a
+  gNMI-capable IOS-XE image (c8000v 17.14+ or cat9kv/C9300) and follow the
+  lab runbook `srv6course/docs/mdt-gateway.md` (`provision_mdt_gnmi.py` +
+  the `mdtgateway` Helm chart) to switch the target to live IOS-XE.
+
 ## Design
 
 ```
